@@ -1,0 +1,35 @@
+# Backend code conventions
+
+Read the [general conventions](docs/general-conventions.md) first. Tool choices are confirmed in the skeleton tasks (#2, #3).
+
+## Nest.js (TypeScript)
+
+- `strict` mode. No `any`; use `unknown` and narrow it.
+- One module per feature. Resolvers are thin, logic is in services, database access is in repositories.
+- Use dependency injection; do not create services with `new`.
+- Read configuration through one validated config module, not `process.env` in the code.
+- Lint and format: ESLint and Prettier. Tests: Jest, `*.spec.ts` next to the file.
+- Files: `kebab-case` (`quiz.service.ts`). Classes: `PascalCase`.
+
+## GraphQL
+
+- Code-first schema.
+- Separate input types for mutations, validated with `class-validator`.
+- Lists are paginated. Use DataLoader to avoid N+1 queries.
+- Return clear error codes, never stack traces.
+- Limit query depth and complexity.
+
+## Database
+
+- Every schema change is a migration. Do not edit an applied migration.
+- Parameterised queries only.
+
+## Python AI service (`ai-service/`)
+
+- PEP 8 with type hints everywhere. Format and lint: Ruff. Tests: pytest.
+- Pydantic models for requests, responses and LLM output.
+- LangGraph: small nodes, typed state, one job per node.
+- Prompts live in their own files, not inside code.
+- Treat LLM output and retrieved documents as untrusted data.
+- Set timeouts, retries and a token limit on every model call.
+- Prompt and model changes are checked with evals (#9).
