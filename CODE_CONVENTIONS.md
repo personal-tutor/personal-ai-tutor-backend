@@ -1,6 +1,6 @@
 # Backend code conventions
 
-Read the [general conventions](docs/general-conventions.md) first. Tool choices are confirmed in the skeleton tasks (#2, #3).
+Read the [general conventions](https://github.com/personal-tutor/claude-kit/blob/main/skills/code-conventions/SKILL.md) first. Tool choices are confirmed in the skeleton tasks (#2, #3).
 
 ## Nest.js (TypeScript)
 

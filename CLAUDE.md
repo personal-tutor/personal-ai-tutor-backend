@@ -10,7 +10,6 @@ A personal AI tutor for one user: learn topics, practise them and repeat them so
 - Python + LangGraph AI service in `ai-service/`. It is private: only Nest.js calls it.
 - Neon (PostgreSQL + pgvector).
 - Shared docs live in `docs/` here.
-- Claude tools and decisions about them: `docs/claude-setup.md`.
 - No code yet. When it appears, add the run, test and lint commands to this file.
 
 ## Hard rules
@@ -35,10 +34,11 @@ The user builds this project to learn.
 - Check library docs with Context7 before using an API.
 - Everything stored in GitHub is in simple English. GitHub organization: `personal-tutor`.
 - Shared skills come from `personal-tutor/claude-kit`; change them there.
+- Claude tools and decisions about them: [claude-setup.md](https://github.com/personal-tutor/claude-kit/blob/main/docs/claude-setup.md).
 - Link to shared docs, do not copy them.
 
 ## Code conventions
 
-Before writing code, read `docs/general-conventions.md`. Rules of this repo:
+Before writing code, use the `dev-kit:code-conventions` skill (general rules). Rules of this repo:
 
 @CODE_CONVENTIONS.md
