@@ -1,1 +1,36 @@
-# personal-ai-tutor-be
+# Personal AI Tutor: backend
+
+A personal AI tutor for learning new technologies: study a topic, practise it, and repeat it so it is not forgotten. It is built for one user and is also a portfolio project.
+
+**Status:** design approved, no code yet. Progress is tracked in the [issues](https://github.com/personal-tutor/personal-ai-tutor-backend/issues).
+
+## Planned features
+
+- Topics built from official documentation and my own materials, with the sources approved before generation
+- Summaries, Mermaid diagrams, quizzes, cards and coding tasks
+- Spaced repetition (FSRS)
+- "My mistakes": hints, a second try and a discussion with the AI
+
+## Architecture
+
+- **API:** Nest.js with GraphQL. It also serves the built frontend.
+- **AI service:** Python and LangGraph, private, called only by the API.
+- **Database:** Neon (PostgreSQL with pgvector).
+- **Hosting:** Google Cloud Run, described with Terraform.
+
+The whole project has a limit of $5 a month for cloud and AI.
+
+Read more in the [design document](docs/superpowers/specs/2026-12-26-ai-tutor-design.md).
+
+## Repositories
+
+| Repository | What it holds |
+|---|---|
+| backend (this one) | API, AI service, main design |
+| [frontend](https://github.com/personal-tutor/personal-ai-tutor-frontend) | Web app |
+| [infrastructure](https://github.com/personal-tutor/personal-ai-tutor-infrastructure) | Cloud setup |
+| [claude-kit](https://github.com/personal-tutor/claude-kit) | Shared Claude Code skills and settings |
+
+## License
+
+[Apache-2.0](LICENSE)
