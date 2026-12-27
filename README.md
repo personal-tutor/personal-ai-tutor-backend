@@ -20,13 +20,13 @@ A personal AI tutor for learning new technologies: study a topic, practise it, a
 
 The whole project has a limit of $5 a month for cloud and AI.
 
-Read more in the [design document](docs/superpowers/specs/2026-12-26-ai-tutor-design.md).
+Read more in the [design document](https://github.com/personal-tutor/claude-kit/blob/main/docs/product/ai-tutor-design.md).
 
 ## Repositories
 
 | Repository | What it holds |
 |---|---|
-| backend (this one) | API, AI service, main design |
+| backend (this one) | API and AI service |
 | [frontend](https://github.com/personal-tutor/personal-ai-tutor-frontend) | Web app |
 | [infrastructure](https://github.com/personal-tutor/personal-ai-tutor-infrastructure) | Cloud setup |
 | [claude-kit](https://github.com/personal-tutor/claude-kit) | Shared Claude Code skills and settings |
