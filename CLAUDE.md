@@ -11,6 +11,7 @@ A personal AI tutor for one user: learn topics, practise them and repeat them so
 - Neon (PostgreSQL + pgvector).
 - Shared docs live in `docs/` here.
 - No code yet. When it appears, add the run, test and lint commands to this file.
+- Git hooks: run `lefthook install` once per clone. Setup: [claude-setup.md](https://github.com/personal-tutor/claude-kit/blob/main/docs/claude-setup.md#git-hooks).
 
 ## Hard rules
 
