@@ -10,7 +10,7 @@ A personal AI tutor for one user: learn topics, practise them and repeat them so
 - Python + LangGraph AI service in `ai-service/`. It is private: only Nest.js calls it.
 - Neon (PostgreSQL + pgvector).
 - Shared docs live in [claude-kit/docs/product](https://github.com/personal-tutor/claude-kit/tree/main/docs/product).
-- No code yet. When it appears, add the run, test and lint commands to this file.
+- Run: `corepack pnpm start:dev`. Check: `corepack pnpm test`, `test:e2e`, `lint`, `typecheck`, `format:check`, `build`.
 - Git hooks: run `lefthook install` once per clone. Setup: [claude-setup.md](https://github.com/personal-tutor/claude-kit/blob/main/docs/claude-setup.md#git-hooks).
 
 ## Hard rules

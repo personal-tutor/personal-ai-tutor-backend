@@ -1,0 +1,12 @@
+# Generated files
+dist/
+coverage/
+pnpm-lock.yaml
+schema.gql
+# Markdown is written by hand
+*.md
+# Claude Code settings are managed by claude-kit
+.claude/
+# Shared setup files keep the style of claude-kit
+.mcp.json
+lefthook.yml
