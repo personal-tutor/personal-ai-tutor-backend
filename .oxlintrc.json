@@ -1,10 +1,32 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "rules": {
-    "typescript/no-explicit-any": "error",
-    "typescript/no-floating-promises": "error"
+  "options": { "typeAware": true },
+  "plugins": [
+    "eslint",
+    "typescript",
+    "unicorn",
+    "oxc",
+    "import",
+    "promise",
+    "node",
+    "vitest"
+  ],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "error"
   },
-  "env": {
-    "node": true
+  "env": { "node": true },
+  "rules": {
+    "eqeqeq": "error",
+    "import/no-unassigned-import": ["error", { "allow": ["reflect-metadata"] }],
+    "no-console": "error",
+    "node/no-process-env": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": "error",
+    "typescript/no-extraneous-class": ["error", { "allowWithDecorator": true }],
+    "typescript/no-unsafe-class-instance-assignment": "off",
+    "typescript/switch-exhaustiveness-check": "error"
   }
 }
