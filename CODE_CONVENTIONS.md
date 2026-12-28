@@ -8,7 +8,8 @@ Read the [general conventions](https://github.com/personal-tutor/claude-kit/blob
 - One module per feature. Resolvers are thin, logic is in services, database access is in repositories.
 - Use dependency injection; do not create services with `new`.
 - Read configuration through one validated config module, not `process.env` in the code.
-- Lint and format: ESLint and Prettier. Tests: Jest, `*.spec.ts` next to the file.
+- Lint: oxlint. Format: Prettier. Tests: Vitest, `*.spec.ts` next to the file, `*.e2e-spec.ts` in `test/`.
+- ESM: relative imports end in `.js`.
 - Files: `kebab-case` (`quiz.service.ts`). Classes: `PascalCase`.
 
 ## GraphQL

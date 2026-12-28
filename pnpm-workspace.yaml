@@ -1,0 +1,3 @@
+# Install scripts of dependencies are blocked unless listed here as true.
+allowBuilds:
+  '@apollo/protobufjs': false
