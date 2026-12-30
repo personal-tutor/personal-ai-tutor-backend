@@ -1,3 +1,10 @@
 # Install scripts of dependencies are blocked unless listed here as true.
 allowBuilds:
   '@apollo/protobufjs': false
+# Security fixes for versions that the parent packages still pin. Remove a line
+# when the parent allows the fixed version itself.
+overrides:
+  # GHSA-c4qx-w738-7hr3, pinned by @apollo/server
+  '@graphql-tools/utils@12.0.1': 12.1.0
+  # GHSA-p9q2-3w37-w9wr, pinned by @nestjs/cli
+  '@nestjs/cli>minimatch': ^11.0.25
