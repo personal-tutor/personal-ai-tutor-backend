@@ -5,6 +5,7 @@ import { GraphQLModule } from '@nestjs/graphql';
 import { type Environment, validateEnvironment } from './config/environment.js';
 import { createGraphqlOptions } from './config/graphql.config.js';
 import { HealthModule } from './health/health.module.js';
+import { TopicsModule } from './topics/topics.module.js';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { HealthModule } from './health/health.module.js';
         createGraphqlOptions(config.get('NODE_ENV', { infer: true })),
     }),
     HealthModule,
+    TopicsModule,
   ],
 })
 export class AppModule {}

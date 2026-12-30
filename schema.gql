@@ -6,6 +6,65 @@ type HealthStatus {
   status: String!
 }
 
+enum MemoryState {
+  FADING
+  GAP
+  LEARNED
+}
+
+type Mutation {
+  archiveTopic(id: ID!): Topic!
+
+  """Returns the ID of the deleted topic."""
+  deleteTopic(id: ID!): ID!
+  restoreTopic(id: ID!): Topic!
+}
+
 type Query {
+  archivedTopics(limit: Int! = 20, offset: Int! = 0): [Topic!]!
   health: HealthStatus!
+  topic(id: ID!): Topic!
+  topics(limit: Int! = 20, offset: Int! = 0): [Topic!]!
+}
+
+type Section {
+  id: ID!
+  subtopics: [Subtopic!]!
+  title: String!
+}
+
+type Subtopic {
+  id: ID!
+  state: SubtopicState!
+  title: String!
+}
+
+enum SubtopicState {
+  FADING
+  GENERATING
+  NOT_STARTED
+  PASSED
+  READY
+}
+
+type Topic {
+  id: ID!
+
+  """Empty until the topic has something to remember."""
+  memoryState: MemoryState
+  name: String!
+
+  """Empty when there is no subtopic left to study."""
+  nextSubtopic: Subtopic
+  passedSubtopicCount: Int!
+  sections: [Section!]!
+  status: TopicStatus!
+  subtopicCount: Int!
+}
+
+enum TopicStatus {
+  APPROVED
+  ARCHIVED
+  DRAFT
+  GENERATING
 }
