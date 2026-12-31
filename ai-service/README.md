@@ -12,7 +12,9 @@ You need [uv](https://docs.astral.sh/uv/) and Python 3.12 or newer. Run the comm
 uv --directory ai-service run --locked uvicorn app.main:app --port 8000
 ```
 
-The server listens on `127.0.0.1` only. Try it:
+By default the server listens on `127.0.0.1`. Do not change `--host` until service-to-service authentication exists: anyone who can reach the port can call the service.
+
+Try it:
 
 ```sh
 curl http://127.0.0.1:8000/health
