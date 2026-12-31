@@ -2,7 +2,7 @@
 
 A personal AI tutor for learning new technologies: study a topic, practise it, and repeat it so it is not forgotten. It is built for one user and is also a portfolio project.
 
-**Status:** the API skeleton with health checks works. Progress is tracked in the [issues](https://github.com/personal-tutor/personal-ai-tutor-backend/issues).
+**Status:** the API skeleton with health checks works, and so does a first version of the AI service with a fake model. Progress is tracked in the [issues](https://github.com/personal-tutor/personal-ai-tutor-backend/issues).
 
 ## Planned features
 
@@ -46,6 +46,8 @@ To change a setting, copy `.env.example` to `.env`.
 | `corepack pnpm typecheck` | TypeScript check |
 | `corepack pnpm format` | Prettier |
 | `corepack pnpm build` | build to `dist/` |
+
+The AI service has its own commands: see [ai-service/README.md](ai-service/README.md).
 
 `schema.gql` is updated when the server runs in development. Commit it with the code that changed it.
 
