@@ -133,6 +133,7 @@ describe('query limits', () => {
 
     expect(response.status).toBe(400);
     expect(response.body.data).toBeUndefined();
+    expect(response.body.errors[0].extensions.code).toBe('QUERY_TOO_COMPLEX');
   });
 
   it('refuses a query above the depth limit', async () => {
@@ -168,6 +169,21 @@ describe('query limits', () => {
       { n: 'many' },
     );
 
+    expect(response.body.errors[0].extensions.code).toBe('BAD_USER_INPUT');
+  });
+
+  // Skipping the cost check here would let the other fields of the query run.
+  it.each([
+    ['first', 'query ($v: Int) { topics(first: $v) { totalCount } }'],
+    [
+      'a directive',
+      'query ($v: Boolean = true) { health @include(if: $v) { status } }',
+    ],
+  ])('returns BAD_USER_INPUT for null in %s', async (_case, query) => {
+    const response = await send(query, { v: null });
+
+    expect(response.status).toBe(400);
+    expect(response.body.data).toBeUndefined();
     expect(response.body.errors[0].extensions.code).toBe('BAD_USER_INPUT');
   });
 

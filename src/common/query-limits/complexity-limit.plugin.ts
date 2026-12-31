@@ -51,10 +51,15 @@ export function createComplexityLimitPlugin(
               estimators: [estimateListComplexity],
             });
           } catch (error) {
-            // For example a fragment that repeats too many times.
-            throw error instanceof GraphQLError
-              ? refuse(error.message, 'QUERY_TOO_COMPLEX')
-              : error;
+            if (!(error instanceof GraphQLError)) {
+              throw error;
+            }
+            // An error about a value of the query points at its place in the
+            // text. The one about too many fields does not.
+            throw refuse(
+              error.message,
+              error.nodes ? 'BAD_USER_INPUT' : 'QUERY_TOO_COMPLEX',
+            );
           }
 
           if (complexity > maxComplexity) {
