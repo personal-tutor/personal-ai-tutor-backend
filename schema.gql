@@ -20,11 +20,28 @@ type Mutation {
   restoreTopic(id: ID!): Topic!
 }
 
+type PageInfo {
+  """Empty when the page has no items."""
+  endCursor: String
+  hasNextPage: Boolean!
+}
+
 type Query {
-  archivedTopics(limit: Int! = 20, offset: Int! = 0): [Topic!]!
+  """Newest topics first."""
+  archivedTopics(
+    """The cursor of the item that the page starts after."""
+    after: String
+    first: Int! = 20
+  ): TopicConnection!
   health: HealthStatus!
   topic(id: ID!): Topic!
-  topics(limit: Int! = 20, offset: Int! = 0): [Topic!]!
+
+  """Newest topics first."""
+  topics(
+    """The cursor of the item that the page starts after."""
+    after: String
+    first: Int! = 20
+  ): TopicConnection!
 }
 
 type Section {
@@ -60,6 +77,19 @@ type Topic {
   sections: [Section!]!
   status: TopicStatus!
   subtopicCount: Int!
+}
+
+type TopicConnection {
+  edges: [TopicEdge!]!
+  pageInfo: PageInfo!
+
+  """The number of items on all pages."""
+  totalCount: Int!
+}
+
+type TopicEdge {
+  cursor: String!
+  node: Topic!
 }
 
 enum TopicStatus {
