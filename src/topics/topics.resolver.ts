@@ -2,7 +2,8 @@ import { UseFilters, UsePipes, ValidationPipe } from '@nestjs/common';
 import { Args, ID, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { GraphQLError } from 'graphql';
 import { GraphQLErrorFilter } from '../common/graphql-error.filter.js';
-import { PaginationArgs } from './pagination.args.js';
+import { ConnectionArgs } from '../common/pagination/connection.args.js';
+import { TopicConnection } from './topic-connection.model.js';
 import { Topic } from './topic.model.js';
 
 function notImplemented(): never {
@@ -11,20 +12,28 @@ function notImplemented(): never {
   });
 }
 
+function emptyConnection(): TopicConnection {
+  return {
+    edges: [],
+    pageInfo: { hasNextPage: false, endCursor: null },
+    totalCount: 0,
+  };
+}
+
 // Stubs: they fix the contract for the frontend until topics are stored (#57).
 @Resolver(() => Topic)
 @UseFilters(GraphQLErrorFilter)
 export class TopicsResolver {
-  @Query(() => [Topic])
+  @Query(() => TopicConnection, { description: 'Newest topics first.' })
   @UsePipes(ValidationPipe)
-  topics(@Args() _page: PaginationArgs): Topic[] {
-    return [];
+  topics(@Args() _page: ConnectionArgs): TopicConnection {
+    return emptyConnection();
   }
 
-  @Query(() => [Topic])
+  @Query(() => TopicConnection, { description: 'Newest topics first.' })
   @UsePipes(ValidationPipe)
-  archivedTopics(@Args() _page: PaginationArgs): Topic[] {
-    return [];
+  archivedTopics(@Args() _page: ConnectionArgs): TopicConnection {
+    return emptyConnection();
   }
 
   @Query(() => Topic)

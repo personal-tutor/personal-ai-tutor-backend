@@ -3,6 +3,7 @@ import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import type { App } from 'supertest/types.js';
 import { AppModule } from '../src/app.module.js';
+import { encodeCursor } from '../src/common/pagination/cursor.js';
 
 const topicFields = `
   id
@@ -38,35 +39,66 @@ describe('topics API', () => {
       .send({ query, variables });
   }
 
-  it.each(['topics', 'archivedTopics'])(
-    'query %s returns an empty list',
-    async (name) => {
-      const response = await send(`query { ${name} { ${topicFields} } }`);
+  const pageFields = 'pageInfo { hasNextPage endCursor } totalCount';
+  const emptyPage = {
+    edges: [],
+    pageInfo: { hasNextPage: false, endCursor: null },
+    totalCount: 0,
+  };
+  const cursor = encodeCursor({
+    createdAt: new Date('2026-12-31T10:15:30.000Z'),
+    id: topicId,
+  });
 
-      expect(response.body).toEqual({ data: { [name]: [] } });
-    },
-  );
-
   it.each(['topics', 'archivedTopics'])(
-    'query %s accepts a page',
+    'query %s returns an empty connection',
     async (name) => {
       const response = await send(
-        `query { ${name}(limit: 100, offset: 40) { id } }`,
+        `query { ${name} { edges { cursor node { ${topicFields} } } ${pageFields} } }`,
       );
 
-      expect(response.body).toEqual({ data: { [name]: [] } });
+      expect(response.body).toEqual({ data: { [name]: emptyPage } });
     },
   );
 
   it.each([
-    'topics(limit: 0)',
-    'topics(limit: 101)',
-    'topics(offset: -1)',
-    'archivedTopics(limit: 101)',
-  ])('query %s returns BAD_REQUEST', async (field) => {
-    const response = await send(`query { ${field} { id } }`);
+    ['topics', 1],
+    ['topics', 100],
+    ['archivedTopics', 1],
+    ['archivedTopics', 100],
+  ])('query %s accepts first: %i with a cursor', async (name, first) => {
+    const response = await send(
+      `query ($after: String) { ${name}(first: ${first}, after: $after) { edges { cursor } ${pageFields} } }`,
+      { after: cursor },
+    );
 
-    expect(response.body.errors[0].extensions.code).toBe('BAD_REQUEST');
+    expect(response.body).toEqual({ data: { [name]: emptyPage } });
+  });
+
+  describe.each(['topics', 'archivedTopics'])('query %s', (name) => {
+    it.each(['first: 0', 'first: 101', 'after: ""', 'after: "broken"'])(
+      'returns BAD_REQUEST for %s',
+      async (argument) => {
+        const response = await send(
+          `query { ${name}(${argument}) { totalCount } }`,
+        );
+
+        expect(response.body.errors[0].extensions.code).toBe('BAD_REQUEST');
+      },
+    );
+
+    it.each(['limit: 10', 'offset: 0'])(
+      'no longer accepts %s',
+      async (argument) => {
+        const response = await send(
+          `query { ${name}(${argument}) { totalCount } }`,
+        );
+
+        expect(response.body.errors[0].extensions.code).toBe(
+          'GRAPHQL_VALIDATION_FAILED',
+        );
+      },
+    );
   });
 
   it('query topic returns NOT_FOUND', async () => {
