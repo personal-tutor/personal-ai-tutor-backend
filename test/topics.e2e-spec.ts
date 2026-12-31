@@ -1,9 +1,10 @@
-import { type INestApplication, Logger } from '@nestjs/common';
+import { Logger } from '@nestjs/common';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
-import type { App } from 'supertest/types.js';
 import { AppModule } from '../src/app.module.js';
 import { encodeCursor } from '../src/common/pagination/cursor.js';
+import { configureApp } from '../src/config/app.config.js';
 
 const topicFields = `
   id
@@ -46,13 +47,14 @@ function expectValidationError(
 }
 
 describe('topics API', () => {
-  let app: INestApplication<App>;
+  let app: NestExpressApplication;
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
       imports: [AppModule],
     }).compile();
-    app = moduleRef.createNestApplication();
+    app = moduleRef.createNestApplication<NestExpressApplication>();
+    configureApp(app);
     await app.init();
   });
 
@@ -276,15 +278,16 @@ describe('topics API', () => {
   const section = { title: 'Errors', subtopics: [subtopic] };
 
   it('updatePlan with the largest plan returns NOT_IMPLEMENTED', async () => {
+    // Four bytes for each character: the biggest request that is still valid.
+    const title = '😀'.repeat(200);
+    const largest = { id: topicId, title };
+
     const response = await send(updatePlan, {
       id: topicId,
       input: {
         planVersion: 1,
         approvedSourceIds: repeat(50, topicId),
-        sections: repeat(30, {
-          title: 'Errors',
-          subtopics: repeat(30, subtopic),
-        }),
+        sections: repeat(30, { ...largest, subtopics: repeat(30, largest) }),
       },
     });
 
