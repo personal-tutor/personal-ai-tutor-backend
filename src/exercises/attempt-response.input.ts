@@ -29,5 +29,7 @@ export class AttemptResponse {
   quiz?: QuizResponse;
 
   @Field(() => CardResponse, { nullable: true })
+  @ValidateNested()
+  @Type(() => CardResponse)
   card?: CardResponse;
 }
