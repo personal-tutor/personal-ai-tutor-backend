@@ -9,4 +9,9 @@ export const MAX_QUERY_DEPTH = 8;
 // allows two such lists in one query, the active and the archived topics.
 export const MAX_QUERY_COMPLEXITY = 5000;
 
+// The words and signs of a query text. graphql compares the fields of a query
+// with each other before the limits above apply, so a very long text is costly.
+// The introspection query of GraphiQL has about 300.
+export const MAX_QUERY_TOKENS = 5000;
+
 export const MAX_PAGE_SIZE = 100;

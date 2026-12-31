@@ -36,7 +36,7 @@ The server listens on port 3000:
 - `GET http://localhost:3000/health`
 - GraphQL with GraphiQL: `http://localhost:3000/graphql`
 
-A query has a limit of depth and of complexity, and a paginated list returns at most 100 items per page. The values are in [query-limits.ts](src/common/query-limits/query-limits.ts).
+A query has a limit of length, depth and complexity, and a paginated list returns at most 100 items per page. The values are in [query-limits.ts](src/common/query-limits/query-limits.ts).
 
 To change a setting, copy `.env.example` to `.env`.
 

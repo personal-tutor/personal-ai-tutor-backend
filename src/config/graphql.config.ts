@@ -5,6 +5,7 @@ import { createDepthLimitRule } from '../common/query-limits/depth-limit.rule.js
 import {
   MAX_QUERY_COMPLEXITY,
   MAX_QUERY_DEPTH,
+  MAX_QUERY_TOKENS,
 } from '../common/query-limits/query-limits.js';
 import type { NodeEnvironment } from './environment.js';
 
@@ -20,6 +21,7 @@ export function createGraphqlOptions(
     sortSchema: true,
     graphiql: isDevelopment,
     includeStacktraceInErrorResponses: false,
+    parseOptions: { maxTokens: MAX_QUERY_TOKENS },
     validationRules: [createDepthLimitRule(MAX_QUERY_DEPTH)],
     plugins: [createComplexityLimitPlugin(MAX_QUERY_COMPLEXITY)],
   };
