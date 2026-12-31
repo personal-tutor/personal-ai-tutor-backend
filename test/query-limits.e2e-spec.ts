@@ -123,7 +123,7 @@ describe('query limits', () => {
   });
 
   it('stops reading a query that is too long', async () => {
-    const response = await send(`query { ${'__typename '.repeat(5000)}}`);
+    const response = await send(`query { ${'__typename '.repeat(2000)}}`);
 
     expect(response.status).toBe(400);
     expect(response.body.errors[0].extensions.code).toBe(
