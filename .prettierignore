@@ -10,3 +10,5 @@ schema.gql
 # Shared setup files keep the style of claude-kit
 .mcp.json
 lefthook.yml
+# The "format" scripts in package.json exclude the names that the sandbox fills
+# with /dev/null in WSL. Not here: editor extensions read this file too.
