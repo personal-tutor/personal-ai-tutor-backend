@@ -124,6 +124,15 @@ describe('query limits', () => {
     expect(response.body.errors[0].extensions.code).toBe('QUERY_TOO_COMPLEX');
   });
 
+  it('stops reading a query that is too long', async () => {
+    const response = await send(`query { ${'__typename '.repeat(2000)}}`);
+
+    expect(response.status).toBe(400);
+    expect(response.body.errors[0].extensions.code).toBe(
+      'GRAPHQL_PARSE_FAILED',
+    );
+  });
+
   it('counts only the operation that runs', async () => {
     const response = await send(
       `query Small { health { status } }
