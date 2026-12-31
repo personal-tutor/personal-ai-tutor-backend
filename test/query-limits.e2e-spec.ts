@@ -88,13 +88,13 @@ describe('query limits', () => {
   });
 
   it.each([
-    ['a variable', `query ($n: Int!) { ...Lists }`],
-    ['a variable default', `query ($n: Int! = 100) { ...Lists }`],
-  ])('counts first from %s', async (_case, operation) => {
+    ['a variable', 'query ($n: Int!)', { n: 100 }],
+    ['a variable default', 'query ($n: Int! = 100)', {}],
+  ])('counts first from %s', async (_case, operation, variables) => {
     const list = `topics(first: $n) { ${allTopicFields} }`;
     const response = await send(
-      `${operation} fragment Lists on Query { a: ${list} b: ${list} c: ${list} }`,
-      { n: 100 },
+      `${operation} { ...Lists } fragment Lists on Query { a: ${list} b: ${list} c: ${list} }`,
+      variables,
     );
 
     expect(response.body.errors[0].extensions.code).toBe('QUERY_TOO_COMPLEX');
