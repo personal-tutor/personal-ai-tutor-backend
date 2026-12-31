@@ -1,7 +1,12 @@
 import { Field, ID, InputType, Int } from '@nestjs/graphql';
 import { Type } from 'class-transformer';
-import { ArrayMinSize, ValidateNested } from 'class-validator';
+import { ArrayMaxSize, ArrayMinSize, ValidateNested } from 'class-validator';
 import { IsTitle } from './title.decorator.js';
+
+// A plan is stored and later generated from, which costs money.
+const MAX_SECTIONS = 30;
+const MAX_SUBTOPICS_PER_SECTION = 30;
+const MAX_APPROVED_SOURCES = 50;
 
 @InputType()
 export class PlanSubtopicInput {
@@ -31,9 +36,10 @@ export class PlanSectionInput {
 
   @Field(() => [PlanSubtopicInput], {
     description:
-      'At least one, in order. An existing subtopic that is left out of the plan is deleted.',
+      'From 1 to 30, in order. An existing subtopic that is left out of the plan is deleted.',
   })
   @ArrayMinSize(1)
+  @ArrayMaxSize(MAX_SUBTOPICS_PER_SECTION)
   @ValidateNested({ each: true })
   @Type(() => PlanSubtopicInput)
   subtopics!: PlanSubtopicInput[];
@@ -48,14 +54,17 @@ export class UpdatePlanInput {
 
   @Field(() => [ID], {
     description:
-      'The sources to approve. The other sources of the topic become not approved, none is deleted.',
+      'The sources to approve, at most 50. The other sources of the topic become not approved, none is deleted.',
   })
+  @ArrayMaxSize(MAX_APPROVED_SOURCES)
   approvedSourceIds!: string[];
 
   @Field(() => [PlanSectionInput], {
     description:
-      'The whole plan, in order. An existing section that is left out is deleted.',
+      'The whole plan: from 1 to 30 sections, in order. An existing section that is left out is deleted.',
   })
+  @ArrayMinSize(1)
+  @ArrayMaxSize(MAX_SECTIONS)
   @ValidateNested({ each: true })
   @Type(() => PlanSectionInput)
   sections!: PlanSectionInput[];

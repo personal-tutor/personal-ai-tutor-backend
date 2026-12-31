@@ -21,6 +21,10 @@ const topicFields = `
 
 const topicId = '3f8e1c0a-5b7d-4e2a-9c41-0d6f2b9a7e15';
 
+function repeat<Item>(length: number, item: Item): Item[] {
+  return Array.from({ length }, () => item);
+}
+
 function expectNotImplemented(body: {
   errors: { extensions: { code: string } }[];
 }) {
@@ -262,6 +266,58 @@ describe('topics API', () => {
       const response = await send(updatePlan, {
         id: topicId,
         input: planWithSection(section),
+      });
+
+      expectValidationError(response.body, message);
+    },
+  );
+
+  const subtopic = { title: 'Error codes' };
+  const section = { title: 'Errors', subtopics: [subtopic] };
+
+  it('updatePlan with the largest plan returns NOT_IMPLEMENTED', async () => {
+    const response = await send(updatePlan, {
+      id: topicId,
+      input: {
+        planVersion: 1,
+        approvedSourceIds: repeat(50, topicId),
+        sections: repeat(30, {
+          title: 'Errors',
+          subtopics: repeat(30, subtopic),
+        }),
+      },
+    });
+
+    expectNotImplemented(response.body);
+  });
+
+  it.each([
+    [
+      'no sections',
+      { sections: [] },
+      'sections must contain at least 1 elements',
+    ],
+    [
+      'too many sections',
+      { sections: repeat(31, section) },
+      'sections must contain no more than 30 elements',
+    ],
+    [
+      'too many subtopics in a section',
+      { sections: [{ title: 'Errors', subtopics: repeat(31, subtopic) }] },
+      'sections.0.subtopics must contain no more than 30 elements',
+    ],
+    [
+      'too many approved sources',
+      { approvedSourceIds: repeat(51, topicId) },
+      'approvedSourceIds must contain no more than 50 elements',
+    ],
+  ])(
+    'updatePlan with %s returns a validation error',
+    async (_case, fields, message) => {
+      const response = await send(updatePlan, {
+        id: topicId,
+        input: { ...plan, ...fields },
       });
 
       expectValidationError(response.body, message);

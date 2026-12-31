@@ -51,7 +51,7 @@ input PlanSectionInput {
   id: ID
 
   """
-  At least one, in order. An existing subtopic that is left out of the plan is deleted.
+  From 1 to 30, in order. An existing subtopic that is left out of the plan is deleted.
   """
   subtopics: [PlanSubtopicInput!]!
 
@@ -184,7 +184,7 @@ enum TopicStatus {
 
 input UpdatePlanInput {
   """
-  The sources to approve. The other sources of the topic become not approved, none is deleted.
+  The sources to approve, at most 50. The other sources of the topic become not approved, none is deleted.
   """
   approvedSourceIds: [ID!]!
 
@@ -192,7 +192,7 @@ input UpdatePlanInput {
   planVersion: Int!
 
   """
-  The whole plan, in order. An existing section that is left out is deleted.
+  The whole plan: from 1 to 30 sections, in order. An existing section that is left out is deleted.
   """
   sections: [PlanSectionInput!]!
 }
