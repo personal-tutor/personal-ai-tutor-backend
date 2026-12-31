@@ -2,6 +2,8 @@ import { isUUID } from 'class-validator';
 
 // The place of an item in a newest-first list. The id orders the items that
 // were created at the same moment.
+// A `Date` keeps milliseconds, so the database column must do the same
+// (`timestamptz(3)`). With microseconds a page edge can repeat or skip items.
 export interface CursorPosition {
   createdAt: Date;
   id: string;
