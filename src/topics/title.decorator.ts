@@ -1,10 +1,6 @@
-import { applyDecorators } from '@nestjs/common';
-import { Matches, MaxLength } from 'class-validator';
+import { IsRequiredText } from '../common/is-required-text.decorator.js';
 
 // The rule for the name of a topic and the titles in its plan.
 export function IsTitle(): PropertyDecorator {
-  return applyDecorators(
-    Matches(/\S/, { message: '$property must not be blank' }),
-    MaxLength(200),
-  );
+  return IsRequiredText(200);
 }

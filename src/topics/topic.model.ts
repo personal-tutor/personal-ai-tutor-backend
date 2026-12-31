@@ -1,4 +1,5 @@
 import { Field, ID, Int, ObjectType } from '@nestjs/graphql';
+import type { Relation } from '../common/relation.js';
 import { MemoryState } from './memory-state.enum.js';
 import { Section } from './section.model.js';
 import { Source } from './source.model.js';
@@ -50,5 +51,5 @@ export class Topic {
     nullable: true,
     description: 'Empty when there is no subtopic left to study.',
   })
-  nextSubtopic!: Subtopic | null;
+  nextSubtopic!: Relation<Subtopic> | null;
 }
