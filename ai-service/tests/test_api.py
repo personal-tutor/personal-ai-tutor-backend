@@ -42,6 +42,18 @@ def test_echo_returns_the_reply_of_the_model_given_to_the_app() -> None:
     assert model.messages == ["hi"]
 
 
+@pytest.mark.parametrize("length", [1, 4000])
+def test_echo_with_a_message_at_a_length_limit_is_accepted(length: int) -> None:
+    model = RecordingModel()
+
+    response = TestClient(create_app(model)).post(
+        "/v1/echo", json={"message": "a" * length}
+    )
+
+    assert response.status_code == 200
+    assert model.messages == ["a" * length]
+
+
 @pytest.mark.parametrize(
     "body",
     [
