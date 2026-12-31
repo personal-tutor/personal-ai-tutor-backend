@@ -10,15 +10,5 @@ schema.gql
 # Shared setup files keep the style of claude-kit
 .mcp.json
 lefthook.yml
-# In WSL the sandbox puts /dev/null in place of these names, and Prettier
-# cannot read it.
-/.bash_profile
-/.bashrc
-/.gitconfig
-/.gitmodules
-/.idea
-/.profile
-/.ripgreprc
-/.vscode
-/.zprofile
-/.zshrc
+# The "format" scripts in package.json exclude the names that the sandbox fills
+# with /dev/null in WSL. Not here: editor extensions read this file too.
