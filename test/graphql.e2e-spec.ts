@@ -2,7 +2,12 @@ import { readFile } from 'node:fs/promises';
 import type { INestApplication } from '@nestjs/common';
 import { GraphQLSchemaHost } from '@nestjs/graphql';
 import { Test } from '@nestjs/testing';
-import { buildSchema, lexicographicSortSchema, printSchema } from 'graphql';
+import {
+  buildSchema,
+  getIntrospectionQuery,
+  lexicographicSortSchema,
+  printSchema,
+} from 'graphql';
 import request from 'supertest';
 import type { App } from 'supertest/types.js';
 import { AppModule } from '../src/app.module.js';
@@ -31,6 +36,24 @@ describe('GraphQL API', () => {
       'GRAPHQL_VALIDATION_FAILED',
     );
     expect(JSON.stringify(response.body)).not.toContain('stacktrace');
+  });
+
+  it('refuses a query with too many tokens before it is validated', async () => {
+    const response = await request(app.getHttpServer())
+      .post('/graphql')
+      .send({ query: `query { ${'health { status } '.repeat(1000)} }` });
+
+    expect(response.body.errors[0].extensions.code).toBe(
+      'GRAPHQL_PARSE_FAILED',
+    );
+  });
+
+  it('accepts the introspection query of the development tools', async () => {
+    const response = await request(app.getHttpServer())
+      .post('/graphql')
+      .send({ query: getIntrospectionQuery() });
+
+    expect(response.body.errors).toBeUndefined();
   });
 
   it('has a committed schema.gql that matches the code', async () => {

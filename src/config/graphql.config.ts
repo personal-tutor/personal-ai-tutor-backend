@@ -14,5 +14,8 @@ export function createGraphqlOptions(
     sortSchema: true,
     graphiql: isDevelopment,
     includeStacktraceInErrorResponses: false,
+    // Validation slows down quadratically with repeated fields, so a huge query
+    // could block the server. Variables are not counted.
+    parseOptions: { maxTokens: 2000 },
   };
 }
