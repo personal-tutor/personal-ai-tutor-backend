@@ -13,6 +13,42 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # A change of schema.gql can break the frontend, and no check of this repo alone can see it.
+  frontend-queries:
+    name: Queries of the frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The repo of the frontend is public, so this needs no secret.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: personal-tutor/personal-ai-tutor-frontend
+          ref: main
+          path: frontend
+          persist-credentials: false
+      # Not the setup action of the frontend: it installs in the root of the workspace.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: frontend/package.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: frontend/.nvmrc
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - name: Install the dependencies of the frontend
+        run: pnpm install --frozen-lockfile
+        working-directory: frontend
+      # The "test" job fails when schema.gql does not match the code, so the file can be trusted.
+      - name: Give the frontend the schema of this change
+        run: cp schema.gql frontend/schema.gql
+      # No type check: a new enum value would block both repos.
+      - name: Queries and mutations are still valid
+        run: pnpm codegen
+        working-directory: frontend
+
   lint:
     name: Lint
     runs-on: ubuntu-latest

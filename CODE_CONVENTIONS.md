@@ -19,6 +19,11 @@ Read the [general conventions](https://github.com/personal-tutor/claude-kit/blob
 - Lists are paginated. Use DataLoader to avoid N+1 queries.
 - Return clear error codes, never stack traces.
 - Limit query depth and complexity.
+- A breaking change goes in three steps:
+  1. Backend: add the new field or argument, keep the old one and mark it `@deprecated`.
+  2. Frontend: use the new one, then deploy.
+  3. Backend: remove the old one, after the installed app on the phone has the new version.
+- A field does not become nullable and does not change its type: add a new field. CI does not check types: it can pass a field that became nullable or changed its type, and a new required field of an input type.
 
 ## Database
 
