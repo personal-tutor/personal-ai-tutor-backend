@@ -1,0 +1,28 @@
+[project]
+name = "ai-service"
+version = "0.0.0"
+description = "Private AI service of the personal AI tutor"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.170.9",
+    "langgraph>=1.3.6",
+    "uvicorn>=0.58.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "ANN"]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.4",
+    "pytest>=9.2.0",
+    "ruff==0.17.8",
+]
