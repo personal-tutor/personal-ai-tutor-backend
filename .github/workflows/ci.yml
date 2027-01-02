@@ -58,3 +58,31 @@ jobs:
       - uses: ./.github/actions/setup
       - name: Build
         run: pnpm build
+
+  ai-service:
+    # The name of the required check in the ruleset of "main".
+    name: AI service
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: ai-service
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: 0.13.12
+          # The oldest Python that pyproject.toml allows.
+          python-version: '3.12'
+          enable-cache: true
+          cache-dependency-glob: ai-service/uv.lock
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Lint
+        run: uv run --locked ruff check
+      - name: Format
+        run: uv run --locked ruff format --check
+      - name: Tests
+        run: uv run --locked pytest
