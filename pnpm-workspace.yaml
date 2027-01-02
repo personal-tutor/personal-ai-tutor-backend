@@ -8,3 +8,6 @@ overrides:
   '@graphql-tools/utils@12.0.1': 12.1.0
   # GHSA-p9q2-3w37-w9wr, pinned by @nestjs/cli
   '@nestjs/cli>minimatch': ^11.0.25
+  # GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr, GHSA-8862-65x6-997w and
+  # GHSA-25qv-j4h4-x525, pinned by @nestjs/graphql
+  'ws@8.23.1': 8.23.4
