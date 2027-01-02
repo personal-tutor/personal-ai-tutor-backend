@@ -2,25 +2,13 @@ import { UseFilters, UsePipes, ValidationPipe } from '@nestjs/common';
 import { Args, ID, Int, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { GraphQLError } from 'graphql';
 import { GraphQLErrorFilter } from '../common/graphql-error.filter.js';
+import { notImplemented } from '../common/not-implemented.js';
 import { ConnectionArgs } from '../common/pagination/connection.args.js';
+import { emptyConnection } from '../common/pagination/empty-connection.js';
 import { CreateTopicInput } from './create-topic.input.js';
 import { TopicConnection } from './topic-connection.model.js';
 import { Topic } from './topic.model.js';
 import { UpdatePlanInput } from './update-plan.input.js';
-
-function notImplemented(): never {
-  throw new GraphQLError('This operation is not implemented yet', {
-    extensions: { code: 'NOT_IMPLEMENTED' },
-  });
-}
-
-function emptyConnection(): TopicConnection {
-  return {
-    edges: [],
-    pageInfo: { hasNextPage: false, endCursor: null },
-    totalCount: 0,
-  };
-}
 
 // Stubs: they fix the contract for the frontend until topics are stored (#57).
 @Resolver(() => Topic)

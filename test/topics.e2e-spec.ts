@@ -5,6 +5,10 @@ import request from 'supertest';
 import { AppModule } from '../src/app.module.js';
 import { encodeCursor } from '../src/common/pagination/cursor.js';
 import { configureApp } from '../src/config/app.config.js';
+import {
+  expectNotImplemented,
+  expectValidationError,
+} from './support/expect-error.js';
 
 const topicFields = `
   id
@@ -24,26 +28,6 @@ const topicId = '3f8e1c0a-5b7d-4e2a-9c41-0d6f2b9a7e15';
 
 function repeat<Item>(length: number, item: Item): Item[] {
   return Array.from({ length }, () => item);
-}
-
-function expectNotImplemented(body: {
-  errors: { extensions: { code: string } }[];
-}) {
-  expect(body.errors[0]?.extensions.code).toBe('NOT_IMPLEMENTED');
-  expect(JSON.stringify(body)).not.toContain('stacktrace');
-}
-
-function expectValidationError(
-  body: {
-    errors: {
-      extensions: { code: string; originalError: { message: string[] } };
-    }[];
-  },
-  message: string,
-) {
-  expect(body.errors[0]?.extensions.code).toBe('BAD_REQUEST');
-  expect(body.errors[0]?.extensions.originalError.message).toContain(message);
-  expect(JSON.stringify(body)).not.toContain('stacktrace');
 }
 
 describe('topics API', () => {
