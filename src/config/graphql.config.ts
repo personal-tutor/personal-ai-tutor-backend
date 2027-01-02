@@ -1,5 +1,12 @@
 import { join } from 'node:path';
 import type { ApolloDriverConfig } from '@nestjs/apollo';
+import { createComplexityLimitPlugin } from '../common/query-limits/complexity-limit.plugin.js';
+import { createDepthLimitRule } from '../common/query-limits/depth-limit.rule.js';
+import {
+  MAX_QUERY_COMPLEXITY,
+  MAX_QUERY_DEPTH,
+  MAX_QUERY_TOKENS,
+} from '../common/query-limits/query-limits.js';
 import type { NodeEnvironment } from './environment.js';
 
 export function createGraphqlOptions(
@@ -14,8 +21,8 @@ export function createGraphqlOptions(
     sortSchema: true,
     graphiql: isDevelopment,
     includeStacktraceInErrorResponses: false,
-    // Validation slows down quadratically with repeated fields, so a huge query
-    // could block the server. Variables are not counted.
-    parseOptions: { maxTokens: 2000 },
+    parseOptions: { maxTokens: MAX_QUERY_TOKENS },
+    validationRules: [createDepthLimitRule(MAX_QUERY_DEPTH)],
+    plugins: [createComplexityLimitPlugin(MAX_QUERY_COMPLEXITY)],
   };
 }
